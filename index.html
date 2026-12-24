@@ -1,0 +1,780 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 آية... بطلة قصتها 🦸🏻🎀✨</title>
+    <meta name="theme-color" content="#3b0764">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="آية.. بطلة قصتها">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 2.5s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2.5s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(244, 63, 94, 0.45), 0 0 30px rgba(168, 85, 247, 0.25)' },
+                            '50%': { boxShadow: '0 0 25px rgba(244, 63, 94, 0.8), 0 0 45px rgba(168, 85, 247, 0.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); border-color: rgba(168, 85, 247, 0.22); }
+        .dark .glass-card { background: rgba(26, 22, 43, 0.9); border-color: rgba(192, 132, 252, 0.28); }
+        .hero-glow-title { text-shadow: 0 0 22px rgba(251, 113, 133, 0.65), 0 0 40px rgba(192, 132, 252, 0.45); }
+        .progress-glow { box-shadow: 0 0 20px rgba(192, 132, 252, 0.7); }
+        .session-five-card {
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.75), rgba(159, 18, 57, 0.65));
+            border: 2px solid #fb7185;
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+        .sticky-note { transition: transform 0.2s ease; }
+        .sticky-note:hover { transform: translateY(-4px) rotate(0deg) !important; }
+        .ornate-frame {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(250, 245, 255, 0.92));
+            border: 1.5px solid rgba(192, 132, 252, 0.45);
+        }
+        .dark .ornate-frame {
+            background: linear-gradient(135deg, rgba(46, 16, 101, 0.72), rgba(26, 22, 43, 0.88));
+            border: 1.5px solid rgba(251, 113, 133, 0.4);
+        }
+        @keyframes riseUp {
+            0% { transform: translateY(105vh) scale(0.85) rotate(-8deg); opacity: 0; }
+            12% { opacity: 0.55; }
+            85% { opacity: 0.48; }
+            100% { transform: translateY(-20vh) scale(1.12) rotate(10deg); opacity: 0; }
+        }
+        .floating-bg-emoji { position: fixed; bottom: -12vh; pointer-events: none; user-select: none; z-index: 0; animation: riseUp linear infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-100 via-fuchsia-50 to-rose-100 dark:from-slate-950 dark:via-purple-950 dark:to-slate-900 text-slate-800 dark:text-slate-100 min-h-screen pb-16 overflow-x-hidden">
+
+    <!-- خلفية ضوئية ناعمة -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-purple-400/25 dark:bg-purple-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-24 w-80 h-80 bg-pink-400/25 dark:bg-pink-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-1/4 w-72 h-72 bg-violet-300/30 dark:bg-violet-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <!-- طبقة إيموجي السوبر هيرو الطائرة -->
+    <div id="floatingEmojisLayer" aria-hidden="true"></div>
+
+    <!-- الشريط العلوي -->
+    <nav class="relative z-20 max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl animate-float">🦋</span>
+            <span class="font-extrabold text-base sm:text-lg bg-gradient-to-r from-pink-400 to-purple-300 bg-clip-text text-transparent">
+                آية.. بطلة قصتها 🦸🏻🎀✨
+            </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <!-- قائمة الصوت المبسطة -->
+            <div class="relative" id="audioDropdownWrap">
+                <button id="audioMenuBtn" type="button" onclick="toggleAudioMenu()" class="px-2.5 py-1.5 rounded-full glass-card border shadow-sm text-[11px] sm:text-xs font-extrabold text-purple-200 hover:bg-purple-800/70 transition flex items-center gap-1">
+                    <span id="audioMenuLabel">📖 آية قرآنية</span>
+                    <span class="text-[9px] opacity-80">▾</span>
+                </button>
+                <div id="audioDropdown" class="hidden absolute right-0 top-full mt-1.5 w-36 p-1.5 rounded-2xl glass-card border shadow-xl z-50 space-y-1">
+                    <button id="audioQuranBtn" type="button" onclick="toggleTrack('quran'); closeAudioMenu();" class="w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition bg-purple-900/50 text-purple-200 hover:bg-purple-800/70">
+                        📖 آية قرآنية
+                    </button>
+                    <button id="audioMotivationBtn" type="button" onclick="toggleTrack('motivation'); closeAudioMenu();" class="w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition bg-purple-900/50 text-purple-200 hover:bg-purple-800/70">
+                        ⚡ أغنية تحفيز
+                    </button>
+                </div>
+            </div>
+
+            <!-- زر كتم الصوت -->
+            <button id="audioMuteBtn" type="button" onclick="stopAudio()" title="كتم الصوت" class="px-2.5 py-1.5 rounded-full glass-card border shadow-sm text-[11px] sm:text-xs font-extrabold text-rose-300 hover:bg-rose-900/50 transition flex items-center gap-1">
+                <span>🔇</span>
+                <span>كتم</span>
+            </button>
+
+            <!-- زر تثبيت التطبيق -->
+            <button id="installAppBtn" type="button" onclick="handleInstallClick()" class="px-2.5 py-1.5 rounded-full glass-card border shadow-sm hover:scale-105 transition flex items-center gap-1 text-[11px] sm:text-xs font-bold text-pink-300">
+                <span>📲</span>
+                <span>تثبيت التطبيق</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 space-y-7 mt-4">
+
+        <!-- بانر الآية الكريمة -->
+        <section class="ornate-frame rounded-3xl px-4 py-3 text-center">
+            <p class="text-[11px] sm:text-xs font-extrabold text-pink-600 dark:text-amber-300 mb-0.5">
+                («بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ»)
+            </p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
+                ﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ۝ وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ ۝ ثُمَّ يُجْزَاهُ الْجَزَاءَ الْأَوْفَىٰ﴾
+                <span class="text-[11px] font-semibold text-purple-600 dark:text-amber-200 mr-1">صدق الله العظيم.</span>
+            </p>
+        </section>
+
+        <!-- الهيدر الرئيسي -->
+        <header class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-pink-300 text-xs sm:text-sm font-extrabold mb-4">
+                <span>✨ خلاص هانت يا آية 🦸🏻🎀✨</span>
+            </div>
+            <!-- إطار صورة البطلة الطولي بحواف دائرية مع بديل أنيق في حال عدم وجود الصورة محلياً -->
+            <div class="w-44 h-60 sm:w-52 sm:h-72 rounded-3xl p-1.5 bg-gradient-to-tr from-sky-400 via-pink-400 to-amber-300 shadow-2xl mx-auto mb-5">
+                <img src="./aya-hero.jpg" alt="آية بطلة قصتها" class="w-full h-full rounded-[20px] object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden w-full h-full rounded-[20px] bg-gradient-to-br from-purple-900 via-slate-900 to-sky-900 flex flex-col items-center justify-center gap-2 select-none" aria-label="شارة بطلة القصة">
+                    <span class="text-5xl sm:text-6xl">🦸🏻‍♀️🏆</span>
+                    <span class="text-xs font-extrabold text-amber-200 tracking-wide">aya-hero.jpg</span>
+                </div>
+            </div>
+            <h1 class="hero-glow-title text-2xl sm:text-5xl font-black mb-4 bg-gradient-to-r from-pink-500 via-purple-400 to-amber-400 bg-clip-text text-transparent leading-tight">
+                🎀 آية... بطلة قصتها 🦸🏻🎀✨
+            </h1>
+            <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 font-bold max-w-2xl mx-auto mb-8">
+                "أنتِ مش لوحدك.. إحنا كلنا معاكي وبنحبك، وهانت وتوصلي لفرحتك يا بطلة! 💪❤️"
+            </p>
+
+            <div class="max-w-3xl mx-auto bg-white/75 dark:bg-slate-900/65 p-5 sm:p-6 rounded-2xl border border-purple-200/70 dark:border-purple-800/50">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏆</span>
+                        <span class="font-extrabold text-lg sm:text-xl text-purple-700 dark:text-purple-300">
+                            <span id="currentSessionNum" class="text-pink-500 text-2xl sm:text-3xl">4</span> من 15 مكتملة
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="remainingBadge" class="px-3.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 font-extrabold text-xs sm:text-sm">فاضل 11 جلسة بس!</span>
+                        <span id="progressPercent" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-extrabold text-xs sm:text-sm">27%</span>
+                    </div>
+                </div>
+                <div class="w-full h-5 bg-purple-100 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+                    <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-400 progress-glow transition-all duration-700 ease-out" style="width: 26.6%;"></div>
+                </div>
+                <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mt-2 px-1">
+                    <span>البداية 💪</span>
+                    <span>نص الطريق 🌟</span>
+                    <span>لفرحتك الكبيرة 👑</span>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-purple-50 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-700/50 text-sm font-bold">
+                    <span>📅</span><span>أيامنا المميزة: <span class="text-purple-600 dark:text-purple-300">الإثنين والخميس</span></span>
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-sm font-bold text-amber-800 dark:text-amber-200">
+                    <span>⚡</span><span>كل خميس خطوتك أكبر وقوتك أجمل.. أنتِ قدها يا بطلة 💪</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- برواز التحفيز -->
+        <section class="ornate-frame rounded-3xl p-5 sm:p-6 text-center shadow-lg">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-amber-300 text-xs font-extrabold mb-2">
+                <span>🔥</span><span>قاعدة الأبطال</span>
+            </div>
+            <p class="text-lg sm:text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-400 to-amber-400 bg-clip-text text-transparent">
+                "مدمن الاستمرارية يصيب الهدف مهما طال الزمان"
+            </p>
+        </section>
+
+        <!-- خريطة الـ 15 جلسة -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h2 class="text-2xl font-black text-purple-700 dark:text-purple-300 flex items-center gap-2"><span>🗺️</span> خريطة رحلتك (15 محطة)</h2>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">شوفي قد إيه أنجزتِ وعدّيتي يا آية.. والجاي أحلى بكتير!</p>
+                </div>
+                <span class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">4 محطات منورة بالإنجاز ✅</span>
+            </div>
+            <div id="sessionsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- فاكرة ليه بدأتِ؟ + تذكير البنوتة الشطورة -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card rounded-3xl p-6 shadow-lg border flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-100 dark:bg-pink-900/50 flex items-center justify-center text-2xl">💖✨</div>
+                        <div>
+                            <h2 class="text-xl font-extrabold text-pink-600 dark:text-pink-400">فاكرة ليه بدأتِ؟</h2>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">رسالة من قلبنا لقلبك</p>
+                        </div>
+                    </div>
+                    <p class="text-base sm:text-lg leading-relaxed font-semibold text-slate-700 dark:text-slate-200">
+                        "عشان توصلي للنتيجة اللي كنتِ فاكراها مستحيلة.. وكل جلسة بتعدّي بتقرّبك خطوة من حلمك. الأيام الصعبة دي هتعدّي، وهييجي يوم تبصي وراكي وتحكي عنها بفخر. عاش يا بطلة، كمّلي، إنتِ أقوى مما تتخيلي💪🏻🦸🏻❤️."
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-pink-100 dark:border-pink-900/40 flex items-center justify-between text-xs font-bold text-pink-500 dark:text-pink-300">
+                    <span>متبقي <span id="remainingSessionsText">11</span> جلسة فقط!</span>
+                    <span>هانت يا بطلة ✨</span>
+                </div>
+            </div>
+
+            <!-- بطاقة التذكير وقائمة الأدوية -->
+            <div class="glass-card rounded-3xl p-6 shadow-lg border flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-900/60 border border-amber-500/30 flex items-center justify-center text-2xl">💊</div>
+                        <div>
+                            <h2 class="text-xl font-extrabold text-amber-400">تذكير البنوتة الشطورة</h2>
+                            <p class="text-xs font-semibold text-slate-400">اهتمامك بنفسك هو سلاحك الخارق</p>
+                        </div>
+                    </div>
+                    <p class="text-base sm:text-lg leading-relaxed font-semibold text-slate-700 dark:text-slate-200 mb-5">
+                        "خدي علاجك واستمري عليه في ميعاده.. وكده كده أنتِ بنوتة شطورة وقوية ومفيش حاجة هتوقفك!"
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button id="medBtn" type="button" onclick="takeDailyStep()" class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 shadow-lg hover:scale-[1.02] active:scale-95 transition">
+                        <span id="medBtnText">تم أخذ العلاج اليوم بنجاح! 👑</span>
+                    </button>
+                    <p id="medStatusMsg" class="text-center text-xs font-bold text-emerald-400 hidden">
+                        شطورة يا آية! ربنا يتم شفاكي على خير يا قمر 👑
+                    </p>
+
+                    <button type="button" onclick="toggleMedDrawer()" class="w-full py-2 px-3 rounded-xl bg-purple-900/40 hover:bg-purple-800/60 border border-purple-500/30 text-purple-200 text-xs font-extrabold transition flex items-center justify-between">
+                        <span>قائمة أدوية اليوم (5 الصبح + 5 بالليل)</span>
+                        <span id="medDrawerArrow">▼</span>
+                    </button>
+
+                    <div id="medDrawer" class="hidden pt-2 space-y-3 border-t border-purple-500/20">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span id="medProgressLabel" class="text-emerald-400">0 من 10</span>
+                            <button type="button" onclick="toggleMedEditMode()" class="text-amber-300 underline">تعديل الأسماء</button>
+                        </div>
+                        <div id="medEditPanel" class="hidden space-y-2">
+                            <div id="medMorningInputs" class="grid grid-cols-1 gap-1.5"></div>
+                            <div id="medEveningInputs" class="grid grid-cols-1 gap-1.5"></div>
+                            <button type="button" onclick="saveMedNames()" class="w-full py-2 rounded-xl font-extrabold text-xs text-white bg-emerald-500">حفظ الأسماء ✅</button>
+                        </div>
+                        <div id="medCheckPanel" class="space-y-2">
+                            <div class="text-[11px] font-extrabold text-amber-300">☀️ الصبح (5)</div>
+                            <div id="medMorningList" class="grid grid-cols-1 gap-1.5"></div>
+                            <div class="text-[11px] font-extrabold text-purple-300">🌙 بالليل (5)</div>
+                            <div id="medEveningList" class="grid grid-cols-1 gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- برواز الدعاء -->
+        <section class="ornate-frame rounded-3xl p-5 sm:p-6 text-center shadow-lg">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-pink-200 text-xs font-extrabold mb-2">
+                <span>🤲</span><span>دعاء من القلب</span>
+            </div>
+            <p class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100">
+                "ربنا إنا نسعى، فبارك لنا بالوصول، وارزقنا لذة الوصول"
+            </p>
+        </section>
+
+        <!-- خريطة الهدايا -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h2 class="text-2xl font-black text-pink-500 dark:text-pink-400 flex items-center gap-2"><span>🎁</span> خريطة الهدايا</h2>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">مفاجأة / هديتك عشان إنتي بنوتة شطورة ومستمرة رغم أي حاجة حواليكي</p>
+                </div>
+                <span class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-extrabold">كملي عشان تفتحي هديتك 🔒✨</span>
+            </div>
+            <div id="rewardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- مين هيروح مع آية الجلسة الجاية؟ -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="mb-6">
+                <h2 class="text-2xl font-black text-emerald-500 dark:text-emerald-400 flex items-center gap-2"><span>🤝</span> مين هيروح مع آية الجلسة الجاية؟</h2>
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">اختار اسمك ودوس الزر عشان تتفتح رسالة واتساب تشجيعية مباشرة لآية على رقمها!</p>
+            </div>
+            <div id="companionButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+            <div id="customCompanionBox" class="mt-4 hidden max-w-md mx-auto">
+                <input id="customCompanionInput" type="text" oninput="updateCustomCompanion(this.value)" placeholder="اكتب اسمك هنا..." class="w-full p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-400 font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div class="mt-6 text-center">
+                <button type="button" onclick="openCompanionModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2 mx-auto">
+                    <span>📱</span><span>أنا رايح مع آية الجلسة بكره بإذن الله</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- توثيق الجلسة -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="mb-6">
+                <h2 class="text-2xl font-black text-purple-600 dark:text-purple-300 flex items-center gap-2"><span>📸</span> توثيق الجلسة (إثبات الحضور)</h2>
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">ارفعوا صورة سيلفي من اليوم عشان يزيد عداد آية وتاخدوا نقطة في لوحة الشرف مع احتفال!</p>
+            </div>
+            <form id="verifyForm" onsubmit="submitVerification(event)" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">مين البطل اللي راح مع آية؟</label>
+                        <select id="verifyHeroSelect" required class="w-full p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-700 font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">صورة الذكرى (اختياري)</label>
+                        <input type="file" id="verifyPhotoInput" accept="image/*" onchange="previewVerifyPhoto(event)" class="w-full p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-700 text-sm font-semibold">
+                    </div>
+                </div>
+                <div id="photoPreviewContainer" class="hidden text-center">
+                    <img id="photoPreview" src="" alt="معاينة الصورة" class="max-h-56 mx-auto rounded-2xl shadow-md border-4 border-white dark:border-slate-700 object-cover">
+                </div>
+                <button type="submit" class="w-full py-4 rounded-2xl font-black text-lg text-white bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 shadow-lg hover:scale-[1.01] active:scale-95 transition">
+                    🎉 توثيق الجلسة (+1 خطوة لفرحتك)
+                </button>
+            </form>
+            <div class="mt-8 pt-6 border-t border-purple-100 dark:border-purple-800/50">
+                <h3 class="text-lg font-extrabold mb-4">🖼️ ألبوم ذكريات الأبطال</h3>
+                <div id="memoriesGallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- لوحة شرف الداعمين -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="mb-5">
+                <h2 class="text-2xl font-black text-amber-500 dark:text-amber-400 flex items-center gap-2"><span>🏆</span> لوحة شرف الداعمين</h2>
+                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">كل اللي واقفين جنب آية وبيشاركوها خطواتها لفرحتها!</p>
+            </div>
+            <div class="mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-900/40 via-pink-900/40 to-purple-900/40 border border-amber-600/40 text-center space-y-3">
+                <p class="font-black text-base sm:text-xl text-slate-100 leading-relaxed">
+                    أكثر حد هيجمع نقاط مع آية ومايسيبهاش لوحدها ليه هدية مفاجأة هتفرحه تقديراً لمجهوده 🎁🏆
+                </p>
+                <p class="font-extrabold text-sm sm:text-base text-slate-200 leading-relaxed">
+                    هديه بعد كل 12 جلسات يعني شهر واسبوعين من أخوكم عبدالرحمن هنشوف مين هيجمع نقاط اكتر😂❤️
+                </p>
+            </div>
+            <div id="leaderboardList" class="space-y-3"></div>
+        </section>
+
+        <!-- حائط الشكر -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border">
+            <div class="mb-6">
+                <h2 class="text-2xl font-black text-pink-500 dark:text-pink-400 flex items-center gap-2"><span>💌</span> حائط الشكر (من آية لفريقها)</h2>
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1">مساحة مخصوصة لآية تكتب فيها كلمة حلوة لأي حد واقف جنبها وساندها.</p>
+            </div>
+            <form onsubmit="addThankYouNote(event)" class="space-y-4 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="thankHeroSelect" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-pink-200 dark:border-pink-800 font-bold"></select>
+                    <input type="text" id="thankMessageInput" required placeholder="اكتبي رسالة شكر حلوة من قلبك..." class="sm:col-span-2 p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-pink-200 dark:border-pink-800 font-semibold">
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-pink-500 to-purple-500 shadow-md hover:scale-[1.02] transition">تثبيت الرسالة على الحائط 📌</button>
+            </form>
+            <div id="thankYouWall" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <footer class="text-center pt-4 pb-8 space-y-2">
+            <p class="text-sm font-bold text-slate-500 dark:text-slate-400">صُنع بكل حب عشان 🎀 آية... بطلة قصتها 🦸🏻🎀✨</p>
+            <button type="button" onclick="resetAppData()" class="text-xs font-semibold text-slate-400 hover:text-rose-500 underline transition">إعادة ضبط التجربة</button>
+        </footer>
+    </main>
+
+    <!-- نافذة واتساب -->
+    <div id="whatsappModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 shadow-2xl border">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-emerald-500">💚 رسالة الواتساب جاهزة</h3>
+                <button type="button" onclick="closeModal('whatsappModal')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
+            </div>
+            <div id="whatsappMessagePreview" class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-700 text-sm font-bold leading-relaxed whitespace-pre-line text-slate-100 mb-5"></div>
+            <div class="flex gap-3">
+                <a id="whatsappSendLink" href="#" target="_blank" class="flex-1 py-3 rounded-2xl font-extrabold text-white bg-emerald-500 text-center shadow-lg">إرسال لآية الآن 🚀</a>
+                <button type="button" onclick="closeModal('whatsappModal')" class="px-5 py-3 rounded-2xl font-bold bg-slate-700 text-white">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التثبيت -->
+    <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 shadow-2xl border">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-pink-400">📲 تثبيت التطبيق على الموبايل</h3>
+                <button type="button" onclick="closeModal('installModal')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
+            </div>
+            <div class="space-y-3 text-sm font-bold text-slate-200">
+                <div class="p-3.5 rounded-2xl bg-purple-950/50 border border-purple-700/60">
+                    <div class="text-emerald-400 font-black mb-1">🤖 أندرويد (Chrome):</div>
+                    <p class="text-xs leading-relaxed">اضغط على القائمة (⋮) ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-purple-950/50 border border-purple-700/60">
+                    <div class="text-pink-300 font-black mb-1">🍎 آيفون (Safari):</div>
+                    <p class="text-xs leading-relaxed">اضغطي على زر المشاركة (Share) ثم اختاري <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('installModal')" class="w-full mt-5 py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-pink-500 to-purple-500">تمام، فهمت! 🦋</button>
+        </div>
+    </div>
+
+    <!-- نافذة الاحتفال -->
+    <div id="celebrationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-8 shadow-2xl border-2 border-amber-400 text-center">
+            <div id="celebEmoji" class="text-6xl mb-4 animate-bounce-slow">🎉</div>
+            <h3 id="celebTitle" class="text-2xl font-black bg-gradient-to-r from-pink-500 to-purple-400 bg-clip-text text-transparent mb-3"></h3>
+            <p id="celebMessage" class="text-base font-bold text-slate-200 leading-relaxed mb-6"></p>
+            <button type="button" onclick="closeModal('celebrationModal')" class="w-full py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-pink-500 to-purple-500">الحمد لله، يلا نكمل لفرحتك! 💪✨</button>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_SESSIONS = 15;
+        const AYA_WHATSAPP = '201062659476';
+        const STORAGE_KEY = 'aya_hero_story_v8';
+
+        const DEFAULT_DATA = {
+            currentSession: 4,
+            lastMedDate: null,
+            selectedCompanion: 'آمال',
+            customCompanionName: '',
+            medNames: {
+                morning: ['دواء الصبح 1', 'دواء الصبح 2', 'دواء الصبح 3', 'دواء الصبح 4', 'دواء الصبح 5'],
+                evening: ['دواء الليل 1', 'دواء الليل 2', 'دواء الليل 3', 'دواء الليل 4', 'دواء الليل 5']
+            },
+            medTakenToday: { morning: [false, false, false, false, false], evening: [false, false, false, false, false] },
+            heroes: [
+                { id: 'amal', name: 'آمال', role: '', emoji: '👭', count: 2, color: 'from-pink-500 to-rose-400' },
+                { id: 'batta', name: 'بطة', role: '', emoji: '🌟', count: 1, color: 'from-purple-500 to-indigo-400' },
+                { id: 'safi', name: 'صافي', role: '', emoji: '🌸', count: 1, color: 'from-fuchsia-500 to-pink-400' },
+                { id: 'baba', name: 'بابا', role: '', emoji: '👑', count: 0, color: 'from-amber-500 to-orange-400' },
+                { id: 'mama', name: 'ماما', role: '', emoji: '💖', count: 0, color: 'from-rose-400 to-pink-300' },
+                { id: 'jawhara', name: 'جوهرة', role: '', emoji: '💎', count: 0, color: 'from-cyan-500 to-teal-400' },
+                { id: 'abdelrahman', name: 'عبدالرحمن', role: '🥷🏻', emoji: '🥷🏻', count: 0, color: 'from-sky-500 to-blue-500' },
+                { id: 'other', name: 'آخر', role: '', emoji: '✍️', count: 0, color: 'from-violet-500 to-purple-500' }
+            ],
+            memories: [{ id: 1, session: 4, hero: 'آمال', date: 'توثيق الجلسة 4', image: null }],
+            thankNotes: [
+                { id: 1, to: 'آمال', text: 'شكراً يا آمال إنك دايماً في ضهري ومابتسيبينيش لوحدي أبداً ❤️', color: 'bg-pink-900/40 border-pink-700', rotate: '-rotate-1' },
+                { id: 2, to: 'عبدالرحمن', text: 'شكراً يا عبدالرحمن على كل الدعم والتشجيع الحلو ده 🦋✨', color: 'bg-sky-900/40 border-sky-700', rotate: 'rotate-1' }
+            ]
+        };
+
+        const REWARD_MILESTONES = [
+            { session: 6, title: 'مفاجأة / هديتك ✨', desc: 'عشان إنتي بنوتة شطورة ومستمرة رغم أي حاجة حواليكي ❤️', icon: '🎁' },
+            { session: 8, title: 'مفاجأة / هديتك ✨', desc: 'عشان إنتي بنوتة شطورة ومستمرة رغم أي حاجة حواليكي ❤️', icon: '🎁' },
+            { session: 10, title: 'يوم مميز: سفر ✈️🌍', desc: 'محطة السفر والمغامرة عشان تستاهلي أحلى فسحة في الدنيا ❤️', icon: '✈️' },
+            { session: 12, title: 'مفاجأة / هديتك ✨', desc: 'عشان إنتي بنوتة شطورة ومستمرة رغم أي حاجة حواليكي ❤️', icon: '🎁' },
+            { session: 15, title: 'الهدايا الكبيرة الغامضة 👑🎁', desc: 'ختام الرحلة بأكبر وأفخم مفاجأة غامضة لبطلة قصتها ❤️', icon: '👑' }
+        ];
+
+        let appData = loadData();
+        let tempPhotoBase64 = null;
+        let medEditMode = false;
+        let deferredInstallPrompt = null;
+        let audioCtx = null, audioInterval = null, activeTrack = null, audioStep = 0;
+
+        function loadData() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) return JSON.parse(s); } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        function saveData() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+        }
+
+        function initFloatingEmojis() {
+            const layer = document.getElementById('floatingEmojisLayer');
+            const items = ['🦸🏻', '🦸‍♀️', '🦸‍♂️', '❤️', '🦸🏻', '💖', '🦋', '🦸‍♀️', '💗', '🦸‍♂️', '🦋', '🦸🏻'];
+            items.forEach((em, idx) => {
+                const el = document.createElement('span');
+                el.className = 'floating-bg-emoji';
+                el.textContent = em;
+                el.style.left = `${(idx * 8.5 + 3) % 94}%`;
+                el.style.fontSize = `${26 + (idx % 3) * 10}px`;
+                el.style.animationDuration = `${12 + (idx % 4) * 3}s`;
+                el.style.animationDelay = `${-(idx * 2.1)}s`;
+                layer.appendChild(el);
+            });
+        }
+
+        function toggleAudioMenu() {
+            document.getElementById('audioDropdown').classList.toggle('hidden');
+        }
+        function closeAudioMenu() {
+            document.getElementById('audioDropdown').classList.add('hidden');
+        }
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('audioDropdownWrap');
+            if (wrap && !wrap.contains(e.target)) closeAudioMenu();
+        });
+
+        function stopAudio() {
+            if (audioInterval) clearInterval(audioInterval);
+            audioInterval = null; activeTrack = null;
+            document.getElementById('audioQuranBtn').className = 'w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition bg-purple-900/50 text-purple-200 hover:bg-purple-800/70';
+            document.getElementById('audioMotivationBtn').className = 'w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition bg-purple-900/50 text-purple-200 hover:bg-purple-800/70';
+            document.getElementById('audioMenuLabel').textContent = '📖 آية قرآنية';
+        }
+        function playTone(freq, dur, type, vol) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = type; osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
+        }
+        function toggleTrack(track) {
+            if (activeTrack === track) { stopAudio(); return; }
+            stopAudio();
+            activeTrack = track; audioStep = 0;
+            const activeBtn = document.getElementById(track === 'quran' ? 'audioQuranBtn' : 'audioMotivationBtn');
+            activeBtn.className = 'w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow';
+            document.getElementById('audioMenuLabel').textContent = track === 'quran' ? '📖 آية قرآنية' : '⚡ أغنية تحفيز';
+            const notes = track === 'quran'
+                ? [220, 246.94, 293.66, 329.63, 293.66, 246.94, 220, 196]
+                : [329.63, 392, 493.88, 523.25, 659.25, 587.33, 493.88, 392];
+            const tick = () => {
+                const f = notes[audioStep % notes.length];
+                playTone(f, track === 'quran' ? 2.6 : 0.9, track === 'quran' ? 'sine' : 'triangle', 0.03);
+                audioStep++;
+            };
+            tick();
+            audioInterval = setInterval(tick, track === 'quran' ? 1900 : 650);
+        }
+
+        function fireConfetti(intensity = 'normal') {
+            if (typeof confetti !== 'function') return;
+            confetti({ particleCount: intensity === 'big' ? 160 : 75, spread: intensity === 'big' ? 100 : 70, origin: { y: 0.6 } });
+        }
+
+        function renderAll() {
+            renderProgress(); renderSessionsGrid(); renderRewards(); renderCompanions();
+            renderSelects(); renderMemories(); renderLeaderboard(); renderThankYouWall(); renderMeds();
+        }
+
+        function renderProgress() {
+            const curr = Math.min(appData.currentSession, TOTAL_SESSIONS);
+            const rem = Math.max(0, TOTAL_SESSIONS - curr);
+            document.getElementById('currentSessionNum').textContent = curr;
+            document.getElementById('progressPercent').textContent = `${Math.round((curr / TOTAL_SESSIONS) * 100)}%`;
+            document.getElementById('progressBarFill').style.width = `${(curr / TOTAL_SESSIONS) * 100}%`;
+            document.getElementById('remainingBadge').textContent = rem === 0 ? 'مبروك لفرحتك! 🎉' : `فاضل ${rem} جلسة بس!`;
+            document.getElementById('remainingSessionsText').textContent = rem;
+        }
+
+        function renderSessionsGrid() {
+            const grid = document.getElementById('sessionsGrid'); grid.innerHTML = '';
+            const nextSession = Math.min(appData.currentSession + 1, TOTAL_SESSIONS);
+            const milestones = REWARD_MILESTONES.map(m => m.session);
+            for (let i = 1; i <= TOTAL_SESSIONS; i++) {
+                if (i <= appData.currentSession) {
+                    grid.innerHTML += `<div class="p-3 rounded-2xl bg-emerald-950/50 border-2 border-emerald-500 text-center"><div class="text-xl mb-1">✅</div><div class="font-black text-sm text-emerald-300">جلسة ${i}</div><div class="text-[11px] font-bold text-emerald-400">مكتملة ✨</div></div>`;
+                } else if (i === nextSession) {
+                    grid.innerHTML += `<div class="session-five-card p-3 rounded-2xl text-center scale-[1.03]"><div class="text-xl mb-1 animate-bounce-slow">🦋✨</div><div class="font-black text-sm text-pink-200">جلسة ${i}</div><div class="text-[11px] font-extrabold text-amber-300">المحطة الجاية!</div></div>`;
+                } else {
+                    const icon = i === 10 ? '✈️' : (i === 15 ? '👑' : (milestones.includes(i) ? '🎁' : '⭐'));
+                    grid.innerHTML += `<div class="p-3 rounded-2xl bg-slate-800/50 border border-slate-700 text-center opacity-80"><div class="text-lg mb-1">${icon}</div><div class="font-bold text-sm text-slate-300">جلسة ${i}</div><div class="text-[11px] text-slate-400">قريباً</div></div>`;
+                }
+            }
+        }
+
+        function renderRewards() {
+            const container = document.getElementById('rewardsGrid'); container.innerHTML = '';
+            REWARD_MILESTONES.forEach(item => {
+                const unlocked = appData.currentSession >= item.session;
+                const special = item.session === 10 || item.session === 15;
+                container.innerHTML += `
+                    <div class="p-5 rounded-2xl border-2 ${unlocked ? 'border-emerald-400 bg-emerald-950/25' : (special ? 'border-rose-400 bg-purple-950/40' : 'border-slate-700 bg-slate-900/40')} transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">${unlocked ? item.icon : (special ? item.icon : '🔒')}</span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${unlocked ? 'bg-emerald-900/60 text-emerald-300' : 'bg-slate-800 text-slate-300'}">${unlocked ? 'جاهزة 🎉' : (special ? 'يوم مميز 🔒' : 'مفاجأة 🔒')}</span>
+                        </div>
+                        <span class="text-xs font-black text-purple-400">عند المحطة رقم ${item.session}</span>
+                        <h3 class="text-lg font-extrabold mt-1">${item.title}</h3>
+                        <p class="text-sm text-slate-300 mt-2">${item.desc}</p>
+                    </div>`;
+            });
+        }
+
+        function renderCompanions() {
+            const container = document.getElementById('companionButtons'); container.innerHTML = '';
+            appData.heroes.forEach(h => {
+                const sel = appData.selectedCompanion === h.name;
+                container.innerHTML += `
+                    <button type="button" onclick="selectCompanion('${h.name}')" class="p-4 rounded-2xl border-2 text-right transition ${sel ? 'border-emerald-500 bg-emerald-900/40 scale-[1.02]' : 'border-slate-700 bg-slate-800/60'}">
+                        <div class="flex items-center justify-between"><span class="text-2xl">${h.emoji}</span>${sel ? '<span class="text-emerald-400 font-black">✓</span>' : ''}</div>
+                        <div class="font-extrabold text-sm sm:text-base mt-1">${h.name}</div>
+                        ${h.role ? `<div class="text-xs text-sky-400">${h.role}</div>` : ''}
+                    </button>`;
+            });
+            const box = document.getElementById('customCompanionBox');
+            box.classList.toggle('hidden', appData.selectedCompanion !== 'آخر');
+            document.getElementById('customCompanionInput').value = appData.customCompanionName || '';
+        }
+        function selectCompanion(name) { appData.selectedCompanion = name; saveData(); renderCompanions(); }
+        function updateCustomCompanion(val) { appData.customCompanionName = val; saveData(); }
+        function getActiveCompanionName() {
+            if (appData.selectedCompanion === 'آخر') return (appData.customCompanionName || '').trim() || 'آخر';
+            return appData.selectedCompanion;
+        }
+
+        function renderSelects() {
+            const opts = appData.heroes.map(h => `<option value="${h.name}">${h.emoji} ${h.name}</option>`).join('');
+            document.getElementById('verifyHeroSelect').innerHTML = opts;
+            document.getElementById('thankHeroSelect').innerHTML = opts;
+        }
+
+        function renderMemories() {
+            const c = document.getElementById('memoriesGallery');
+            c.innerHTML = appData.memories.slice().reverse().map(m => `
+                <div class="rounded-2xl overflow-hidden bg-slate-800 border border-slate-700">
+                    ${m.image ? `<img src="${m.image}" class="w-full h-40 object-cover">` : `<div class="w-full h-24 bg-purple-900/40 flex items-center justify-center text-3xl">🦋✨</div>`}
+                    <div class="p-3 text-xs font-bold"><span class="text-purple-400">جلسة #${m.session}</span> — رافقها: <span class="text-pink-400">${m.hero}</span></div>
+                </div>`).join('');
+        }
+
+        function renderLeaderboard() {
+            const c = document.getElementById('leaderboardList');
+            const sorted = [...appData.heroes].sort((a, b) => b.count - a.count);
+            c.innerHTML = sorted.map((h, i) => `
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl w-7 text-center">${i === 0 && h.count > 0 ? '🥇' : (i === 1 && h.count > 0 ? '🥈' : '⭐')}</span>
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br ${h.color} flex items-center justify-center text-xl">${h.emoji}</div>
+                        <div><div class="font-extrabold">${h.name}</div>${h.role ? `<div class="text-xs text-sky-400">${h.role}</div>` : ''}</div>
+                    </div>
+                    <div class="px-4 py-1.5 rounded-full bg-amber-900/40 text-amber-300 font-black text-sm">${h.count} ${h.count === 1 ? 'مرة' : 'مرات'}</div>
+                </div>`).join('');
+        }
+
+        function renderThankYouWall() {
+            const c = document.getElementById('thankYouWall');
+            c.innerHTML = appData.thankNotes.slice().reverse().map(n => `
+                <div class="sticky-note p-5 rounded-2xl border-2 ${n.color} ${n.rotate}">
+                    <div class="text-xs font-black text-pink-300 mb-2">إلى: ${n.to} 📌</div>
+                    <p class="text-sm font-bold leading-relaxed">"${n.text}"</p>
+                </div>`).join('');
+        }
+
+        function toggleMedDrawer() {
+            const d = document.getElementById('medDrawer');
+            const open = d.classList.toggle('hidden') === false;
+            document.getElementById('medDrawerArrow').textContent = open ? '▲' : '▼';
+        }
+        function toggleMedEditMode() { medEditMode = !medEditMode; renderMeds(); }
+        function renderMeds() {
+            const done = appData.medTakenToday.morning.filter(Boolean).length + appData.medTakenToday.evening.filter(Boolean).length;
+            document.getElementById('medProgressLabel').textContent = `${done} من 10`;
+            document.getElementById('medStatusMsg').classList.toggle('hidden', done < 10 && appData.lastMedDate !== new Date().toDateString());
+            document.getElementById('medEditPanel').classList.toggle('hidden', !medEditMode);
+            document.getElementById('medCheckPanel').classList.toggle('hidden', medEditMode);
+
+            document.getElementById('medMorningInputs').innerHTML = appData.medNames.morning.map((n, i) => `<input id="medM${i}" value="${n}" class="p-2 rounded-xl bg-slate-800 border border-purple-700 text-xs font-bold">`).join('');
+            document.getElementById('medEveningInputs').innerHTML = appData.medNames.evening.map((n, i) => `<input id="medE${i}" value="${n}" class="p-2 rounded-xl bg-slate-800 border border-purple-700 text-xs font-bold">`).join('');
+
+            const buildList = (period) => appData.medNames[period].map((n, i) => {
+                const checked = appData.medTakenToday[period][i];
+                return `<button type="button" onclick="toggleMedItem('${period}',${i})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${checked ? 'bg-emerald-950/50 border-emerald-500 text-emerald-200' : 'bg-slate-900/60 border-slate-700 text-slate-200'}"><span>${n}</span><span>${checked ? '✅' : '⬜'}</span></button>`;
+            }).join('');
+            document.getElementById('medMorningList').innerHTML = buildList('morning');
+            document.getElementById('medEveningList').innerHTML = buildList('evening');
+        }
+        function saveMedNames() {
+            for (let i = 0; i < 5; i++) {
+                appData.medNames.morning[i] = document.getElementById(`medM${i}`).value.trim() || `دواء الصبح ${i + 1}`;
+                appData.medNames.evening[i] = document.getElementById(`medE${i}`).value.trim() || `دواء الليل ${i + 1}`;
+            }
+            medEditMode = false; saveData(); renderMeds();
+        }
+        function toggleMedItem(period, i) {
+            appData.medTakenToday[period][i] = !appData.medTakenToday[period][i];
+            saveData(); renderMeds(); fireConfetti('normal');
+        }
+        function takeDailyStep() {
+            appData.lastMedDate = new Date().toDateString(); saveData(); renderMeds(); fireConfetti('normal');
+            showCelebration('👑', 'شطورة يا آية!', 'ربنا يتم شفاكي على خير يا قمر! التزامك اليومي بيقربك لفرحتك أكتر 💪❤️');
+        }
+
+        function openCompanionModal() {
+            const hero = getActiveCompanionName();
+            const nextSession = Math.min(appData.currentSession + 1, TOTAL_SESSIONS);
+            const raw = `🎀 آية... بطلة قصتها 🦸‍♀️🦋✨\nأنا (${hero}) اللي هروح معاكي الجلسة بكرة إن شاء الله ❤️\nالجلسة رقم( ${nextSession} من 15 ) 👏🏻🎊🥳\nحابين نفكرك إنك قوية وقمورة وشطورة من أول يوم، قدرتي تتغلبي على حاجات كتير وبعدتي كتير عن البداية وخلاص هانت وتوصلي للنتيجة والحلم اللي كنتِ فاكرة إنه مستحيل💪❤️.\nإحنا كلنا معاكي وبنحبك وفخورين بيكي ومش هنسيبك لوحدك أبدًا❣️❣️❣️.`;
+            document.getElementById('whatsappMessagePreview').innerHTML = raw.replace(`(${hero})`, `(<span class="text-sky-400 font-black">${hero}</span>)`);
+            document.getElementById('whatsappSendLink').href = `https://wa.me/${AYA_WHATSAPP}?text=${encodeURIComponent(raw)}`;
+            document.getElementById('whatsappModal').classList.remove('hidden');
+            document.getElementById('whatsappModal').classList.add('flex');
+        }
+
+        function previewVerifyPhoto(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => { tempPhotoBase64 = ev.target.result; document.getElementById('photoPreview').src = tempPhotoBase64; document.getElementById('photoPreviewContainer').classList.remove('hidden'); };
+            r.readAsDataURL(f);
+        }
+
+        function submitVerification(e) {
+            e.preventDefault();
+            const heroName = document.getElementById('verifyHeroSelect').value;
+            if (appData.currentSession < TOTAL_SESSIONS) appData.currentSession += 1;
+            const h = appData.heroes.find(x => x.name === heroName); if (h) h.count += 1;
+            appData.memories.push({ id: Date.now(), session: appData.currentSession, hero: heroName, date: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }), image: tempPhotoBase64 });
+            saveData(); tempPhotoBase64 = null; e.target.reset(); document.getElementById('photoPreviewContainer').classList.add('hidden');
+            renderAll(); fireConfetti('big');
+
+            if (appData.currentSession === 12) {
+                const top = [...appData.heroes].sort((a, b) => b.count - a.count)[0];
+                showCelebration('💥🏆', `بووم!! شكراً يا ${top.name} ❤️`, `وصلنا للجلسة 12 وأكتر شخص جمع نقاط هو (${top.name}).. ألف مبروك وتهنئة كبيرة ليك على دعمك لآية! 🎉`);
+            } else {
+                showCelebration('🎉', `ألف مبروك! خلصتوا الجلسة ${appData.currentSession} 💪`, `عاش يا آية وشكراً يا ${heroName} إنك كنت معاها النهاردة! ✨`);
+            }
+        }
+
+        function addThankYouNote(e) {
+            e.preventDefault();
+            const to = document.getElementById('thankHeroSelect').value;
+            const text = document.getElementById('thankMessageInput').value.trim(); if (!text) return;
+            const colors = ['bg-pink-900/40 border-pink-700', 'bg-purple-900/40 border-purple-700', 'bg-amber-900/40 border-amber-700', 'bg-sky-900/40 border-sky-700'];
+            const rots = ['-rotate-1', 'rotate-1', '-rotate-2', 'rotate-2'];
+            appData.thankNotes.push({ id: Date.now(), to, text, color: colors[Math.floor(Math.random() * 4)], rotate: rots[Math.floor(Math.random() * 4)] });
+            saveData(); e.target.reset(); renderThankYouWall(); fireConfetti('normal');
+        }
+
+        function handleInstallClick() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            document.getElementById('installModal').classList.remove('hidden');
+            document.getElementById('installModal').classList.add('flex');
+        }
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
+
+        function showCelebration(emoji, title, message) {
+            document.getElementById('celebEmoji').textContent = emoji;
+            document.getElementById('celebTitle').textContent = title;
+            document.getElementById('celebMessage').textContent = message;
+            document.getElementById('celebrationModal').classList.remove('hidden');
+            document.getElementById('celebrationModal').classList.add('flex');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+        function resetAppData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            renderAll();
+            showCelebration('🔄', 'تمت إعادة الضبط', 'رجعنا لنقطة البداية (4 من 15 مكتملة).');
+        }
+
+        window.onload = () => { initFloatingEmojis(); renderAll(); };
+    </script>
+</body>
+</html>
+```
